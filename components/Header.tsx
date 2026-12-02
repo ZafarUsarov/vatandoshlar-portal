@@ -1318,7 +1318,7 @@ export default function Header({ showRebrandingBanner = false }: { showRebrandin
 
             aria-label={t("accessibility.homeLink")}
 
-            className={`group ml-0 min-w-0 shrink-0 items-center gap-1 lg:ml-4 min-[1920px]:ml-0! min-[1280px]:mr-5 min-[1440px]:mr-7 ${isSearchOpen ? "hidden min-[1024px]:flex" : "flex"}`}
+            className={`group ml-0 min-w-0 shrink-0 items-center gap-1 lg:ml-4 min-[1920px]:ml-0! min-[1024px]:max-[1279px]:mr-6 min-[1280px]:mr-5 min-[1440px]:mr-7 ${isSearchOpen ? "hidden min-[1024px]:flex" : "flex"}`}
 
           >
 
@@ -1433,7 +1433,7 @@ export default function Header({ showRebrandingBanner = false }: { showRebrandin
 
             aria-label={t("accessibility.mainNavigation")}
 
-            className={`${isSearchOpen ? "hidden" : "hidden min-[1024px]:flex"} min-w-0 shrink items-center gap-1 min-[1280px]:justify-self-center min-[1280px]:gap-2 min-[1440px]:gap-4 min-[1600px]:gap-6 min-[1920px]:gap-7 min-[1600px]:mr-0`}
+            className={`${isSearchOpen ? "hidden" : "hidden min-[1024px]:flex"} min-w-0 shrink items-center gap-1 min-[1024px]:max-[1279px]:ml-auto min-[1024px]:max-[1279px]:gap-2 min-[1280px]:justify-self-center min-[1280px]:gap-2 min-[1440px]:gap-4 min-[1600px]:gap-6 min-[1920px]:gap-7 min-[1600px]:mr-0`}
 
           >
 
@@ -1471,7 +1471,7 @@ export default function Header({ showRebrandingBanner = false }: { showRebrandin
 
                   }
 
-                  className={`shrink-0 whitespace-nowrap px-0.5 py-2 text-[12px] font-medium transition-colors min-[1280px]:text-sm min-[1600px]:text-[15px] ${isActive ? "text-slate-950 dark:text-white" : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"} focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-900 dark:focus-visible:outline-white`}
+                  className={`shrink-0 whitespace-nowrap px-0.5 py-2 text-[12px] font-medium transition-colors min-[1024px]:text-sm min-[1600px]:text-[15px] ${isActive ? "text-slate-950 dark:text-white" : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"} focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-900 dark:focus-visible:outline-white`}
 
                 >
 
@@ -1487,7 +1487,7 @@ export default function Header({ showRebrandingBanner = false }: { showRebrandin
 
           </nav>
 
-          <div data-uzde-desktop-actions className={`ml-auto hidden min-w-0 items-center gap-3 min-[1280px]:col-start-3 min-[1280px]:justify-self-end min-[1280px]:w-full min-[1024px]:flex min-[1600px]:gap-3 ${isSearchOpen ? "flex-1" : "shrink"}`}>
+          <div data-uzde-desktop-actions className={`ml-auto hidden min-w-0 items-center gap-3 min-[1024px]:max-[1279px]:ml-2 min-[1280px]:col-start-3 min-[1280px]:justify-self-end min-[1280px]:w-full min-[1024px]:flex min-[1600px]:gap-3 ${isSearchOpen ? "flex-1" : "shrink"}`}>
 
             {isSearchOpen ? (
               <div data-uzde-search-slot="desktop" className="flex h-10 min-w-0 flex-1 items-center" />
@@ -1502,7 +1502,7 @@ export default function Header({ showRebrandingBanner = false }: { showRebrandin
 
               aria-keyshortcuts="Meta+K Control+K"
 
-              className="flex h-10 min-w-0 w-9 shrink-0 items-center gap-2 rounded-md bg-zinc-100 px-2 text-sm text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 min-[1280px]:w-[clamp(100px,13vw,320px)] min-[1280px]:flex-[1_1_0%] min-[1280px]:min-w-0 dark:bg-[#191C21] dark:text-zinc-300 dark:hover:bg-[#252A30] dark:hover:text-white"
+              className="flex h-10 min-w-0 w-9 min-[1024px]:max-[1279px]:w-[clamp(100px,11vw,140px)] shrink-0 items-center gap-2 rounded-md bg-zinc-100 px-2 text-sm text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 min-[1280px]:w-[clamp(100px,13vw,320px)] min-[1280px]:flex-[1_1_0%] min-[1280px]:min-w-0 dark:bg-[#191C21] dark:text-zinc-300 dark:hover:bg-[#252A30] dark:hover:text-white"
 
             >
 
@@ -1512,7 +1512,7 @@ export default function Header({ showRebrandingBanner = false }: { showRebrandin
 
               </span>
 
-              <span className="hidden truncate text-left min-[1280px]:block">{t("actions.search")}</span>
+              <span className="hidden truncate text-left min-[1024px]:block">{t("actions.search")}</span>
 
             </button>
             )}
