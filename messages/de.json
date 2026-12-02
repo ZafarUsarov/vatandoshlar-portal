@@ -67,14 +67,14 @@
   "Header": {
     "navigation": {
       "home": "Startseite",
-      "news": "Nachrichten",
-      "services": "Dienstleistungen",
-      "jobs": "Arbeit",
+      "news": "News",
+      "services": "Services",
+      "jobs": "Jobs",
       "market": "Market",
       "places": "Unternehmen & Organisationen",
       "telegram": "TG-Gruppen",
-      "events": "Veranstaltungen",
-      "guide": "Guide"
+      "events": "Events",
+      "guide": "Ratgeber"
     },
     "navigationDescriptions": {
       "home": "Startseite des Portals",
