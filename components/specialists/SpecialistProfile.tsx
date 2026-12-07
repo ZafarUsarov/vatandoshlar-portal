@@ -1,3 +1,5 @@
+import PremiumSpecialistProfile from "@/components/specialists/PremiumSpecialistProfile";
+import { founderProfile } from "@/data/founder";
 import FounderProfilePromo from "@/components/specialists/FounderProfilePromo";
 import PremiumBadge from "@/components/specialists/PremiumBadge";
 import SpecialistContactLinks from "@/components/specialists/SpecialistContactLinks";
@@ -10,7 +12,7 @@ import type {
   SpecialistLanguage,
 } from "@/types/specialist";
 
-type SpecialistProfileProps = Readonly<{
+export type SpecialistProfileProps = Readonly<{
   specialist: LocalizedSpecialist;
   locale: "uz" | "de";
   labels: Readonly<{
@@ -180,6 +182,10 @@ export default function SpecialistProfile({
   locale,
   labels,
 }: SpecialistProfileProps) {
+  if (specialist.status.premium && specialist.slug === founderProfile.specialistSlug) {
+    return <PremiumSpecialistProfile specialist={specialist} locale={locale} labels={labels} />;
+  }
+
   const locationLabel = [
     ...new Set(
       [specialist.location?.city, specialist.location?.bundesland]

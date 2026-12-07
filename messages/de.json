@@ -934,5 +934,65 @@
     "home": "Zur Startseite",
     "guide": "Ratgeber ansehen"
   },
-  "DesktopQuickNavigation": {"home": "Startseite", "questions": "Fragen & Antworten", "market": "Marktplatz", "support": "Support", "navigation": "Schnellnavigation", "travel": "Reisen"}
+  "DesktopQuickNavigation": {"home": "Startseite", "questions": "Fragen & Antworten", "market": "Marktplatz", "support": "Support", "navigation": "Schnellnavigation", "travel": "Reisen"},
+  "PremiumEditorialOverview": {
+    "about": {
+      "label": "01 / PERSÖNLICHES PROFIL",
+      "title": "Über mich.",
+      "lead": "Mit Technologie entwickle ich nachhaltige digitale Lösungen.",
+      "paragraphs": {
+        "first": "Ich arbeite in Deutschland als Software Engineer und absolviere parallel ein Masterstudium in Wirtschaftsinformatik.",
+        "second": "Meine beruflichen Schwerpunkte liegen in der Softwareentwicklung, IT-Infrastruktur, Netzwerksicherheit und Automatisierung digitaler Prozesse.",
+        "third": "Als Gründer und Entwickler von UzDe. entwickle ich ein unabhängiges digitales Ökosystem, das Informationen, Dienstleistungen und berufliche Möglichkeiten für Menschen aus Usbekistan in Deutschland vereint."
+      }
+    },
+    "metadata": {
+      "occupation": {
+        "label": "Tätigkeit",
+        "value": "Software Engineer"
+      },
+      "education": {
+        "label": "Studium",
+        "value": "Wirtschaftsinformatik"
+      },
+      "project": {
+        "label": "Projekt",
+        "value": "UzDe.de"
+      },
+      "location": {
+        "label": "Standort",
+        "value": "Deutschland"
+      }
+    },
+    "services": {
+      "label": "02 / BERUFLICHE TÄTIGKEIT",
+      "title": "Tätigkeitsbereiche.",
+      "items": {
+        "software": {
+          "title": "Software Engineering",
+          "description": "Entwicklung moderner, skalierbarer Webplattformen mit Next.js, React und TypeScript."
+        },
+        "infrastructure": {
+          "title": "IT-Infrastruktur",
+          "description": "Microsoft 365, Serversysteme und Virtualisierungslösungen."
+        },
+        "security": {
+          "title": "Netzwerk- und IT-Sicherheit",
+          "description": "Zuverlässige Netzwerkinfrastruktur und sichere IT-Umgebungen."
+        },
+        "automation": {
+          "title": "Automatisierung und Integration",
+          "description": "Optimierung digitaler Arbeitsprozesse und Integration von Systemen."
+        },
+        "consulting": {
+          "title": "IT-Beratung und Support",
+          "description": "Analyse technischer Herausforderungen und Entwicklung praxisnaher Lösungen."
+        },
+        "academic": {
+          "title": "Akademische Orientierung",
+          "description": "Praktische Orientierung zu Unterlagen für Bachelor-, Master- und Promotionsverfahren."
+        }
+      }
+    }
+  }
 }

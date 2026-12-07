@@ -675,42 +675,42 @@
   },
   "SpecialistsPage": {
     "metadata": {
-      "title": "O‘zbek mutaxassislari katalogi | UzDe",
-      "description": "Germaniyadagi o‘zbek shifokorlar, advokatlar, IT mutaxassislari, ustalar va boshqa xizmat ko‘rsatuvchilar katalogi."
+      "title": "Özbek mutaxassislari katalogi | UzDe",
+      "description": "Germaniyadagi özbek şifokorlar, advokatlar, IT mutaxassislari, ustalar va boşqa xizmat körsatuvçilar katalogi."
     },
     "hero": {
       "badge": "Mutaxassislar katalogi",
-      "title": "Germaniyadagi o‘zbek mutaxassislarini toping",
-      "description": "Butun Germaniya bo‘ylab faoliyat yuritayotgan o‘zbek mutaxassislarini yo‘nalish, xizmat hududi va profil holati bo‘yicha toping.",
+      "title": "Germaniyadagi özbek mutaxassislarini toping",
+      "description": "Butun Germaniya böylab faoliyat yuritayotgan özbek mutaxassislarini yönaliş, xizmat hududi va profil holati böyiça toping.",
       "statistics": {
         "profiles": "Profil",
-        "categories": "Yo‘nalish",
-        "verified": "Tekshirilgan"
+        "categories": "Yönaliş",
+        "verified": "Tekşirilgan"
       }
     },
     "filters": {
-      "searchLabel": "Qidirish",
-      "searchPlaceholder": "Ism, kasb, shahar yoki xizmat...",
-      "categoryLabel": "Yo‘nalish",
+      "searchLabel": "Qidiriş",
+      "searchPlaceholder": "Ism, kasb, şahar yoki xizmat...",
+      "categoryLabel": "Yönaliş",
       "bundeslandLabel": "Bundesland",
-      "allBundeslaender": "Barcha Bundeslandlar",
-      "verifiedOnly": "Faqat tekshirilgan",
+      "allBundeslaender": "Barça Bundeslandlar",
+      "verifiedOnly": "Faqat tekşirilgan",
       "premiumOnly": "Faqat Premium",
-      "reset": "Filtrlarni tozalash"
+      "reset": "Filtrlarni tozalaş"
     },
     "categories": {
-      "all": "Barcha yo‘nalishlar",
-      "medical": "Shifokorlar",
+      "all": "Barça yönalişlar",
+      "medical": "Şifokorlar",
       "legal": "Advokat va huquq",
       "technology": "IT mutaxassislari",
       "automotive": "Avto xizmatlar",
-      "home": "Uy va hunarmandchilik",
+      "home": "Uy va hunarmandçilik",
       "education": "Ta’lim va repetitorlik",
       "finance": "Soliq va moliya",
       "creative": "Foto, video va kreativ",
-      "languageTeaching": "Nemis tili o‘qituvchilari",
+      "languageTeaching": "Nemis tili öqituvçilari",
       "academicDocuments": "Bachelor, Master va PhD hujjatlari",
-      "beauty": "Sartaroshlik va go‘zallik",
+      "beauty": "Sartaroşlik va gözallik",
       "entrepreneur": "Tadbirkorlar",
       "science": "Ilm-fan",
       "translation": "Tarjimonlar"
@@ -720,15 +720,15 @@
       "count": "{count} ta profil topildi"
     },
     "empty": {
-      "title": "Bu yo‘nalishda hozircha mutaxassis yo‘q",
-      "description": "Filtrlarni o‘zgartirib ko‘ring yoki ushbu yo‘nalishdagi mutaxassisni katalogga tavsiya qiling.",
-      "applyButton": "Katalogga qo‘shilish uchun yozish"
+      "title": "Bu yönalişda hozirça mutaxassis yöq",
+      "description": "Filtrlarni özgartirib köring yoki uşbu yönalişdagi mutaxassisni katalogga tavsiya qiling.",
+      "applyButton": "Katalogga qöşiliş uçun yoziş"
     },
     "card": {
-      "verified": "Tekshirilgan profil",
+      "verified": "Tekşirilgan profil",
       "premium": "Premium",
       "sponsored": "Homiylik",
-      "details": "Profilni ko‘rish",
+      "details": "Profilni köriş",
       "languages": "Tillar",
       "detailsSoon": "Profil sahifasi tez orada",
       "serviceArea": "Xizmat hududi"
@@ -736,7 +736,7 @@
     "featured": {
       "eyebrow": "Tavsiya etilgan profillar",
       "title": "Katalogdagi faol mutaxassislar",
-      "description": "Tanlangan profillar katalogning yuqori qismida ko‘rsatiladi. Verified belgisi faqat portal tomonidan tekshirilgan profilga beriladi."
+      "description": "Tanlangan profillar katalogning yuqori qismida körsatiladi. Verified belgisi faqat portal tomonidan tekşirilgan profilga beriladi."
     }
   },
   "SpecialistDetailPage": {
@@ -941,5 +941,65 @@
     "support": "Qöllab-quvvatlaş",
     "navigation": "Tezkor navigatsiya",
     "travel": "Sayohat"
+  },
+  "PremiumEditorialOverview": {
+    "about": {
+      "label": "01 / ŞAXSIY PROFIL",
+      "title": "Men haqimda.",
+      "lead": "Texnologiya orqali barqaror raqamli yeçimlar yarataman.",
+      "paragraphs": {
+        "first": "Germaniyada Software Engineer sifatida faoliyat yuritaman va Wirtschaftsinformatik (biznes informatikasi) yönalişida magistratura bosqiçida tahsil olaman.",
+        "second": "Professional faoliyatim dasturiy ta’minot muhandisligi, IT infratuzilmasi, tarmoq xavfsizligi va raqamli jarayonlarni avtomatlaştirişga qaratilgan.",
+        "third": "UzDe. platformasining asosçisi va dasturçisi sifatida Germaniyadagi özbekistonliklar uçun ma’lumotlar, xizmatlar va professional imkoniyatlarni birlaştiruvçi mustaqil raqamli ekotizimni rivojlantirmoqdaman."
+      }
+    },
+    "metadata": {
+      "occupation": {
+        "label": "Faoliyat",
+        "value": "Software Engineer"
+      },
+      "education": {
+        "label": "Ta’lim",
+        "value": "Wirtschaftsinformatik"
+      },
+      "project": {
+        "label": "Loyiha",
+        "value": "UzDe.de"
+      },
+      "location": {
+        "label": "Joylaşuv",
+        "value": "Germaniya"
+      }
+    },
+    "services": {
+      "label": "02 / PROFESSIONAL FAOLIYAT",
+      "title": "Faoliyat yönalişlari.",
+      "items": {
+        "software": {
+          "title": "Dasturiy ta’minot muhandisligi",
+          "description": "Next.js, React va TypeScript asosida zamonaviy, kengaytiriladigan veb-platformalarni işlab çiqiş."
+        },
+        "infrastructure": {
+          "title": "IT infratuzilmasi",
+          "description": "Microsoft 365, server tizimlari va virtualizatsiya yeçimlari."
+        },
+        "security": {
+          "title": "Tarmoq va IT xavfsizligi",
+          "description": "Işonçli tarmoq infratuzilmasi va xavfsiz IT muhiti."
+        },
+        "automation": {
+          "title": "Avtomatlaştiriş va integratsiya",
+          "description": "Raqamli iş jarayonlarini optimallaştiriş va tizimlarni integratsiyalaş."
+        },
+        "consulting": {
+          "title": "IT konsalting va yordam",
+          "description": "Texnologik muammolarni tahlil qiliş va amaliy yeçimlar işlab çiqiş."
+        },
+        "academic": {
+          "title": "Akademik yönaltiriş",
+          "description": "Bakalavr, magistratura va doktorantura jarayonlarida hujjatlar böyiça amaliy yönaltiriş."
+        }
+      }
+    }
   }
 }
