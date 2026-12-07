@@ -63,7 +63,7 @@ export default function PremiumPricing({ locale, initialContext, profileUrl }: R
             <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-300">{t.description}</p>
           </div>
           <div className={styles.gem} aria-label="UzDe. Premium">
-            <PremiumBadge size="hero" />
+            <PremiumBadge size="hero" placement="bottom" />
           </div>
         </div>
       </section>

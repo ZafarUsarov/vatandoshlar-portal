@@ -190,7 +190,7 @@ export default async function PremiumSpecialistProfile({ specialist, locale, lab
       <div className={styles.top}><Link href="/specialists" className={styles.back}><ArrowLeft size={16} aria-hidden="true" />{labels.backToDirectory}</Link><div className={styles.mobileShare}><ShareButton title={specialist.name} locale={locale} variant="specialist" iconOnly /></div></div>
       <section className={`${styles.signature} ${isFounder && !creativeHero?.desktop && specialist.avatarUrl ? styles.spatialSignature : ""}`} aria-labelledby="signature-name">
         <div className={styles.signatureTop}>
-          {specialist.status.premium && <div className={styles.signaturePremium}><PremiumBadge size="profile" /><span>UZDE. PREMIUM</span></div>}
+          {specialist.status.premium && <div className={styles.signaturePremium}><PremiumBadge size="profile" placement="bottom" /><span>UZDE. PREMIUM</span></div>}
           {specialist.code && <span className={styles.signatureCode}>{specialist.code}</span>}
         </div>
         <h1 id="signature-name" className={signatureHeading.className}>{specialist.name}</h1>

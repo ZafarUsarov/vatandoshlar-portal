@@ -151,7 +151,7 @@ function EmeraldDiamond({ size }: Readonly<{ size: "card" | "profile" | "hero" }
 }
 
 /** Premium subscription identity; independent from verified status. */
-export default function PremiumBadge({ size = "card" }: Readonly<{ size?: "card" | "profile" | "hero" }>) {
+export default function PremiumBadge({ size = "card", placement = "top" }: Readonly<{ size?: "card" | "profile" | "hero"; placement?: "top" | "bottom" }>) {
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const description = locale === "de"
@@ -172,7 +172,7 @@ export default function PremiumBadge({ size = "card" }: Readonly<{ size?: "card"
       >
         <EmeraldDiamond size={size} />
       </button>
-      <span role="tooltip" className={`${open ? "visible opacity-100" : "invisible opacity-0 group-hover/premium:visible group-hover/premium:opacity-100 group-focus-within/premium:visible group-focus-within/premium:opacity-100"} pointer-events-none absolute bottom-full z-30 mb-2 w-56 ${size === "hero" ? "right-0" : "left-0"} max-w-[calc(100vw-3rem)] rounded-lg border border-zinc-200 bg-white px-3 py-2 text-left text-xs font-normal leading-relaxed text-zinc-700 shadow-sm transition-opacity duration-150 dark:border-zinc-700 dark:bg-[#202326] dark:text-zinc-200 motion-reduce:transition-none`}>
+      <span role="tooltip" className={`${open ? "visible opacity-100" : "invisible opacity-0 group-hover/premium:visible group-hover/premium:opacity-100 group-focus-within/premium:visible group-focus-within/premium:opacity-100"} pointer-events-none absolute z-30 ${placement === "bottom" ? "top-full mt-2" : "bottom-full mb-2"} w-56 ${placement === "bottom" ? "right-0 max-sm:left-1/2 max-sm:right-auto max-sm:-translate-x-1/2" : size === "hero" ? "right-0" : "left-0"} max-w-[calc(100vw-3rem)] rounded-lg border border-zinc-200 bg-white px-3 py-2 text-left text-xs font-normal leading-relaxed text-zinc-700 shadow-sm transition-opacity duration-150 dark:border-zinc-700 dark:bg-[#202326] dark:text-zinc-200 motion-reduce:transition-none`}>
         <strong className="block font-semibold text-zinc-900 dark:text-white">UzDe. Premium</strong>
         {description}
       </span>
