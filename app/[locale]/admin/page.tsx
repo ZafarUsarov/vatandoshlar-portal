@@ -24,6 +24,10 @@ const copy = {
     modulesDescription:
       "Yangiliklar, Ish va karyera, Xizmatlar, Mutaxassislar, Tadbirlar, Germaniya qo‘llanmasi, Telegram hamjamiyatlari, Support va sayt analitikasi PostgreSQL asosida boshqariladi.",
 
+    featuredTitle: "Asosiy mavzular",
+    featuredDescription: "Bosh sahifadagi asosiy mavzularni, ularning ustuvorligi va ko‘rinish vaqtini boshqaring.",
+    featuredAction: "Asosiy mavzularni boshqarish",
+
     newsTitle: "Yangiliklar",
     newsDescription:
       "Yangiliklarni yaratish, tahrirlash, e’lon qilish, arxivlash va featured holatini boshqaring.",
@@ -90,6 +94,10 @@ const copy = {
     modulesDescription:
       "Nachrichten, Arbeit und Karriere, Dienstleistungen, Fachkräfte, Veranstaltungen, der Deutschland-Ratgeber, Telegram-Communitys, Unterstützung und die Website-Analyse werden PostgreSQL-basiert verwaltet.",
 
+    featuredTitle: "Hauptthemen",
+    featuredDescription: "Verwalten Sie Hauptthemen der Startseite, Prioritäten und Anzeigezeiträume.",
+    featuredAction: "Hauptthemen verwalten",
+
     newsTitle: "Nachrichten",
     newsDescription:
       "Erstellen, bearbeiten, veröffentlichen und archivieren Sie Nachrichten und verwalten Sie den Featured-Status.",
@@ -148,6 +156,7 @@ const copy = {
 } as const;
 
 type AdminModuleHref =
+  | "/admin/featured"
   | "/admin/news"
   | "/admin/jobs"
   | "/admin/services"
@@ -330,6 +339,13 @@ export default async function AdminPage() {
     );
 
   const modules: AdminModuleCardProps[] = [
+    {
+      href: "/admin/featured",
+      title: currentCopy.featuredTitle,
+      description: currentCopy.featuredDescription,
+      action: currentCopy.featuredAction,
+      tone: "emerald",
+    },
     {
       href: "/admin/news",
       title: currentCopy.newsTitle,
