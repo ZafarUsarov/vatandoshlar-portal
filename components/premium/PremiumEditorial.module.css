@@ -1,0 +1,63 @@
+.page { max-width: var(--uzde-layout-width, 2560px); margin-inline: auto; padding: 0 clamp(20px, 5vw, 112px) 72px; color: var(--text-primary, #151515); }
+.hero, .content { max-width: 1440px; margin-inline: auto; }
+.hero { padding: clamp(24px, 4vw, 56px) 0 36px; border-bottom: 1px solid var(--border, #e2e8f0); }
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 24%); align-items: center; gap: 24px; }
+.heading { font-size: clamp(36px, 4.2vw, 72px); font-weight: 600; line-height: 1.06; letter-spacing: normal; max-width: 22ch; margin-top: 16px; text-wrap: balance; }
+.gem { display: flex; align-items: center; justify-content: center; min-height: 140px; }
+.gem canvas { width: 144px; height: 144px; }
+.gem button { width: 152px; height: 152px; }
+.content { padding-top: 32px; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+.benefits { padding: 12px 0; min-width: 0; }
+.sectionHeading { font-size: clamp(26px, 2.5vw, 40px); line-height: 1.12; font-weight: 600; }
+.benefit { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--border, #e2e8f0); font-size: 15px; line-height: 1.6; }
+.benefit > span { color: var(--accent, #059669); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pricing { min-width: 0; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--border, #e2e8f0); border-radius: 16px; background: var(--uzde-editorial-bg, #f7f7f7); }
+:global(.dark) .pricing { background: #181e22; }
+.pricing button { border-radius: 8px; }
+.savings { margin-top: 20px; padding: 16px 0; border-block: 1px solid var(--border, #e2e8f0); font-size: 14px; line-height: 1.8; color: var(--text-secondary, #475569); }
+.pricing > a { border-radius: 8px; }
+@media (max-width: 767px) { .page { padding: 0 20px 88px; } .hero { padding: 24px 0; } .heroGrid { grid-template-columns: 1fr; gap: 8px; } .heading { font-size: clamp(32px, 8vw, 44px); } .gem { min-height: 100px; } .gem canvas { width: 104px; height: 104px; } .gem button { width: 112px; height: 112px; } .columns { grid-template-columns: 1fr; gap: 24px; } .content { padding-top: 24px; } }
+
+.heroGrid {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.heading {
+  max-width: 24ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.heroGrid p {
+  margin-inline: auto;
+}
+
+.gem {
+  min-height: 0;
+}
+
+@media (max-width: 767px) {
+  .heroGrid {
+    gap: 8px;
+  }
+
+  .heading {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 24px;
+  }
+
+  .heroGrid {
+    margin-top: -24px;
+    gap: 0;
+  }
+}

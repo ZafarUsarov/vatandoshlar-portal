@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Inter_Tight } from "next/font/google";
+import styles from "./PremiumEditorial.module.css";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import PremiumBadge from "@/components/specialists/PremiumBadge";
 import { PREMIUM_CONTACT_EMAIL, PREMIUM_PRICING, PREMIUM_SAVINGS, type PremiumContext, type PremiumPlan } from "@/lib/premium/config";
 import { premiumContent } from "@/lib/premium/content";
+
+const editorialHeading = Inter_Tight({ subsets: ["latin"], weight: "600" });
 
 type Locale = "uz" | "de";
 const formatMoney = (cents: number, locale: Locale) => new Intl.NumberFormat(locale === "de" ? "de-DE" : "de-DE", { style: "currency", currency: "EUR" }).format(cents / 100);
@@ -44,34 +48,34 @@ export default function PremiumPricing({ locale, initialContext, profileUrl }: R
   }, [context, plan, pricing.billingCents, locale, profileUrl, t]);
 
   return (
-    <>
-      <section className="mx-auto max-w-6xl px-5 pb-12 pt-12 sm:px-8 sm:pt-16 lg:pt-20">
+    <div className={styles.page}>
+      <section className={styles.hero}>
         <Link href={`/${locale}/${context === "organization" ? "places" : "specialists"}`} className="mb-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-zinc-600 transition-colors duration-150 hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 motion-reduce:transition-none dark:text-zinc-300 dark:hover:text-emerald-300">
           <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
           {context === "organization"
             ? locale === "de" ? "Zurück zu den Organisationen" : "Tashkilotlar bo‘limiga qaytish"
             : locale === "de" ? "Zurück zu den Fachkräften" : "Mutaxassislar bo‘limiga qaytish"}
         </Link>
-        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className={styles.heroGrid}>
           <div className="min-w-0">
             <p className="text-xs font-bold tracking-[0.18em] text-emerald-700 dark:text-emerald-300">{t.eyebrow}</p>
-            <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-[-0.045em] text-zinc-950 dark:text-white sm:text-5xl">{t.title}</h1>
+            <h1 className={`${editorialHeading.className} ${styles.heading}`}>{t.title}</h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-300">{t.description}</p>
           </div>
-          <div className="relative flex h-36 w-36 shrink-0 items-center justify-center justify-self-center rounded-xl border border-[#D9DFDE] bg-white dark:border-[#303B40] dark:bg-[#181E22] sm:h-40 sm:w-40" aria-label="UzDe. Premium">
+          <div className={styles.gem} aria-label="UzDe. Premium">
             <PremiumBadge size="hero" />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="rounded-xl border border-[#D9DFDE] bg-white p-6 dark:border-[#303B40] dark:bg-[#181E22] sm:p-8">
-            <h2 className="text-xl font-bold tracking-tight">{t.benefitsTitle}</h2>
-            <ul className="mt-6 space-y-4">{t.benefits.map((benefit) => <li key={benefit} className="flex gap-3 text-sm leading-6 text-zinc-700 dark:text-zinc-200"><span aria-hidden="true" className="mt-1 text-emerald-600 dark:text-emerald-400">✓</span>{benefit}</li>)}</ul>
+      <section className={styles.content}>
+        <div className={styles.columns}>
+          <div className={styles.benefits}>
+            <h2 className={`${editorialHeading.className} ${styles.sectionHeading}`}>{t.benefitsTitle}</h2>
+            <ul className="mt-6 space-y-4">{t.benefits.map((benefit, index) => <li key={benefit} className={styles.benefit}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{benefit}</li>)}</ul>
             <p className="mt-7 border-t border-zinc-100 pt-5 text-xs leading-5 text-zinc-500 dark:border-white/10 dark:text-zinc-400">{t.future}</p>
           </div>
-          <div className="rounded-xl border border-[#A9CFC1] bg-white p-6 dark:border-[#36584E] dark:bg-[#181E22] sm:p-8">
+          <div className={styles.pricing}>
             <div className="flex flex-wrap gap-2" role="group" aria-label={t.typeLabel}>
               {(["specialist", "organization"] as const).map((value) => <button key={value} type="button" aria-pressed={context === value} onClick={() => setContext(value)} className={`min-h-11 rounded-lg border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${context === value ? "border-[#008F78] bg-[#E7F7F1] text-[#006B55] dark:border-[#4A8878] dark:bg-[#203B37] dark:text-[#B5E8D8]" : "border-[#D9DFDE] bg-white text-zinc-700 hover:bg-zinc-50 dark:border-[#303B40] dark:bg-[#202528] dark:text-zinc-200 dark:hover:bg-[#26302F]"}`}>{t[value]}</button>)}
             </div>
@@ -86,7 +90,7 @@ export default function PremiumPricing({ locale, initialContext, profileUrl }: R
                 <span className="text-sm text-zinc-500 dark:text-zinc-400">{t.perMonth}</span>
               </div>
               <p className="mt-4 text-base font-semibold">{plan === "yearly" ? `${formatMoney(pricing.billingCents, locale)} / ${t.yearly.toLowerCase()} — ${t.yearlyPayment}` : `${formatMoney(pricing.billingCents, locale)} — ${t.monthlyPayment}`}</p>
-              <div className="mt-5 rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm leading-6 text-zinc-600 dark:border-white/10 dark:bg-white/[0.035] dark:text-zinc-300">
+              <div className={styles.savings}>
                 <p>{t.annualEstimate}: <span className="font-medium text-zinc-900 dark:text-zinc-100">{formatMoney(PREMIUM_SAVINGS.annualMonthlyTotalCents, locale)}</span></p>
                 {plan === "yearly" && <><p>{t.savedYearly}: <strong>{formatMoney(PREMIUM_SAVINGS.yearlySavingsCents, locale)}</strong></p><p>{t.savingPercent}: {PREMIUM_SAVINGS.yearlySavingsPercent}%</p></>}
               </div>
@@ -96,6 +100,6 @@ export default function PremiumPricing({ locale, initialContext, profileUrl }: R
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
