@@ -4,6 +4,8 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import type { FeaturedContent } from "@/types/featured-content";
 import { saveFeaturedAction, type FeaturedActionState } from "@/app/[locale]/admin/featured/actions";
 
+import FeaturedImageUpload from "./FeaturedImageUpload";
+
 const initialState: FeaturedActionState = { error: null, success: false };
 
 export default function FeaturedForm({
@@ -15,6 +17,8 @@ export default function FeaturedForm({
 }) {
   const [state, action, pending] = useActionState(saveFeaturedAction, initialState);
   const [preview, setPreview] = useState(false);
+  const [imagePath, setImagePath] = useState(item?.imageUrl ?? "");
+  const [uploading, setUploading] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -74,12 +78,11 @@ export default function FeaturedForm({
     ["descriptionDe", "Beschreibung (DE)", item?.descriptionDe ?? "", false],
     ["categoryUz", "Kategoriya (UZ)", item?.categoryUz ?? "", false],
     ["categoryDe", "Kategorie (DE)", item?.categoryDe ?? "", false],
-    ["imageUrl", "Rasm URL / Bild-URL", item?.imageUrl ?? "", false],
     ["ctaLabelUz", "CTA (UZ)", item?.ctaLabelUz ?? "", false],
     ["ctaLabelDe", "CTA (DE)", item?.ctaLabelDe ?? "", false],
   ] as const;
   return (
-    <form ref={formRef} action={action} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+    <form ref={formRef} action={action} onSubmit={e => { if (uploading) e.preventDefault(); }} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
       <h2 className="text-xl font-bold">{item ? `#${item.id}` : labels.new}</h2>
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700">
         <span className="text-sm font-medium">{de ? "Vorlage für einen Bereich" : "Bo‘lim uchun tayyor shablon"}</span>
@@ -107,6 +110,11 @@ export default function FeaturedForm({
           </label>
         ))}
       </div>
+      <label className="block text-sm font-semibold">
+        Rasm URL / Bild-URL
+        <input name="imageUrl" value={imagePath} onChange={e => setImagePath(e.target.value)} aria-invalid={invalid("imageUrl")} disabled={uploading} className="mt-1 w-full rounded-lg border p-2 text-slate-950" />
+      </label>
+      <FeaturedImageUpload locale={locale} path={imagePath} onUploaded={setImagePath} onBusy={setUploading} disabled={pending} />
       <div className="grid gap-4 md:grid-cols-3">
         <label className="text-sm font-semibold">Priority
           <input type="number" name="priority" defaultValue={savedValue("priority", String(item?.priority ?? 0))} aria-invalid={invalid("priority")} min={-100000} max={100000} required className="mt-1 w-full rounded-lg border p-2 text-slate-950" />
@@ -124,7 +132,7 @@ export default function FeaturedForm({
       {state.error && <p ref={errorRef} tabIndex={-1} role="alert" className="text-sm text-rose-600">{state.error}</p>}
       {state.success && <p role="status" className="text-sm text-emerald-600">{labels.success}</p>}
       <div className="flex flex-wrap gap-3">
-        <button type="submit" disabled={pending} className="rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white disabled:opacity-50">{labels.save}</button>
+        <button type="submit" disabled={pending || uploading} className="rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white disabled:opacity-50">{labels.save}</button>
         <button type="button" onClick={() => setPreview(!preview)} className="rounded-lg border px-5 py-3 font-semibold">{labels.preview}</button>
       </div>
       {preview && <div className="rounded-xl border p-5" role="region" aria-label={labels.preview}>
