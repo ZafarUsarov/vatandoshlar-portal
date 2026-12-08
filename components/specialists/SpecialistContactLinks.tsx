@@ -85,7 +85,7 @@ export default function SpecialistContactLinks({ contact, labels, isFounder = fa
           copyFailedLabel={labels.emailCopyFailed} callLabel={labels.callPhone} />
       )}
       {contact.mobile && (
-        <SpecialistPhonePopover minimal number={contact.mobile} label={labels.mobile}
+        <SpecialistPhonePopover minimal variant="mobile" number={contact.mobile} label={labels.mobile}
           copyLabel={labels.copyEmail} copiedLabel={labels.emailCopied}
           copyFailedLabel={labels.emailCopyFailed} callLabel={labels.callPhone} />
       )}
