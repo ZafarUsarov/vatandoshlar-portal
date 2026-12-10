@@ -2,8 +2,15 @@
 
 import {
   useActionState,
+  useState,
   type ReactNode,
 } from "react";
+
+import { ChevronDown } from "lucide-react";
+import { newsContentTypes as contentTypeOptions, getNewsContentTypeLabel } from "@/lib/news/content-types";
+import styles from "./NewsArticleForm.module.css";
+import NewsRichTextEditor from "./NewsRichTextEditor";
+import FeaturedImageUpload from "../featured/FeaturedImageUpload";
 
 import type {
   AdminNewsContentType,
@@ -35,6 +42,7 @@ export type NewsArticleFormValues = {
   sourceNameDe: string;
   sourceUrl: string;
   imageUrl?: string | null;
+  authorName?: string | null;
   sourceLanguageUz: string;
   sourceLanguageDe: string;
   locationUz: string;
@@ -53,13 +61,7 @@ const initialState: NewsFormState = {
   error: null,
 };
 
-const contentTypeOptions = [
-  { value: "official_info", uz: "Rasmiy ma’lumot", de: "Offizielle Information" },
-  { value: "guide", uz: "Foydali qo‘llanma", de: "Praktischer Ratgeber" },
-  { value: "education", uz: "Ta’lim", de: "Bildung" },
-  { value: "work_migration", uz: "Ish va migratsiya", de: "Arbeit und Migration" },
-  { value: "consular", uz: "Konsullik", de: "Konsularisches" },
-] as const;
+
 
 const copy = {
   uz: {
@@ -149,12 +151,17 @@ export default function NewsArticleForm({
   initialValues,
 }: NewsArticleFormProps) {
   const [state, action, pending] = useActionState(formAction, initialState);
+  const [imageUrl, setImageUrl] = useState(initialValues?.imageUrl ?? "");
+  const [imageBusy, setImageBusy] = useState(false);
+  const [categoryUz, setCategoryUz] = useState(initialValues?.categoryUz ?? "");
+  const [categoryDe, setCategoryDe] = useState(initialValues?.categoryDe ?? "");
+  const legacy = ["germaniyada-tibbiyot-diplomlarini-tan-olish-2026", "pegasus-ozbekiston-germaniya-aviachiptalar-2026"].includes(initialValues?.slug ?? "");
   const currentCopy = locale === "de" ? copy.de : copy.uz;
   const submitLabel = mode === "edit" ? currentCopy.edit : currentCopy.create;
   const note = mode === "edit" ? currentCopy.editNote : currentCopy.createNote;
 
   return (
-    <form action={action} className="space-y-6">
+    <form action={action} onSubmit={e => { if (imageBusy) e.preventDefault(); }} className={`space-y-6 ${styles.form}`}>
       <section className="rounded-[2rem] border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
         <h2 className="text-xl font-black text-slate-950 dark:text-white">
           {currentCopy.commonSection}
@@ -177,14 +184,26 @@ export default function NewsArticleForm({
             </span>
           </label>
 
+          <label className="text-sm font-bold text-slate-800 dark:text-slate-100 md:col-span-2">
+            <span>{locale === "de" ? "Autor/in (optional)" : "Muallifning ism-familiyasi (ixtiyoriy)"}</span>
+            <input name="authorName" type="text" maxLength={120} disabled={pending} defaultValue={initialValues?.authorName ?? ""} className={inputClassName} />
+          </label>
+
           <label className="text-sm font-bold text-slate-800 dark:text-slate-100">
             <FieldLabel locale={locale}>{currentCopy.contentType}</FieldLabel>
-            <select
+            <span className={styles.selectWrap}>
+              <select
               name="contentType"
               required
               disabled={pending}
               defaultValue={initialValues?.contentType ?? "official_info"}
-              className={inputClassName}
+              onChange={event => {
+                if (mode === "create") {
+                  setCategoryUz(getNewsContentTypeLabel(event.target.value, "uz"));
+                  setCategoryDe(getNewsContentTypeLabel(event.target.value, "de"));
+                }
+              }}
+              className={`${inputClassName} ${styles.select}`}
             >
               {contentTypeOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -192,6 +211,8 @@ export default function NewsArticleForm({
                 </option>
               ))}
             </select>
+              <ChevronDown aria-hidden="true" className={styles.chevron} />
+            </span>
           </label>
 
           <label className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -206,13 +227,16 @@ export default function NewsArticleForm({
             />
           </label>
 
+          <div className="md:col-span-2"><FeaturedImageUpload locale={locale} path={imageUrl} onUploaded={setImageUrl} onBusy={setImageBusy} disabled={pending} endpoint="/api/admin/news/image" /></div>
+
           <label className="text-sm font-bold text-slate-800 dark:text-slate-100 md:col-span-2">
             <FieldLabel locale={locale} optional>{currentCopy.imageUrl}</FieldLabel>
             <input
               name="imageUrl"
               type="text"
               disabled={pending}
-              defaultValue={initialValues?.imageUrl ?? ""}
+              value={imageUrl}
+              onChange={e => setImageUrl(e.target.value)}
               placeholder="/images/news/article-photo.webp"
               className={inputClassName}
             />
@@ -253,17 +277,17 @@ export default function NewsArticleForm({
             <textarea name="excerptUz" rows={3} required disabled={pending} defaultValue={initialValues?.excerptUz ?? ""} className={inputClassName} />
           </label>
 
-          <label className="text-sm font-bold text-slate-800 dark:text-slate-100 md:col-span-2">
+          <div className="text-sm font-bold text-slate-800 dark:text-slate-100 md:col-span-2">
             <FieldLabel locale={locale}>{currentCopy.content}</FieldLabel>
-            <textarea name="contentUz" rows={10} required disabled={pending} defaultValue={initialValues?.contentUz.join("\n\n") ?? ""} className={inputClassName} />
+            {legacy ? <textarea name="contentUz" rows={10} required disabled={pending} defaultValue={initialValues?.contentUz.join("\n\n") ?? ""} className={inputClassName} /> : <NewsRichTextEditor name="contentUz" initial={initialValues?.contentUz ?? []} disabled={pending} locale={locale} label={currentCopy.content} />}
             <span className="mt-2 block text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">
-              {currentCopy.contentHint}
+              {legacy ? currentCopy.contentHint : locale === "de" ? "Formatierter Text kann eingefügt werden." : "Formatlangan matnni joylaştiriş mumkin."}
             </span>
-          </label>
+          </div>
 
           <label className="text-sm font-bold text-slate-800 dark:text-slate-100">
             <FieldLabel locale={locale}>{currentCopy.category}</FieldLabel>
-            <input name="categoryUz" type="text" required disabled={pending} defaultValue={initialValues?.categoryUz ?? ""} className={inputClassName} />
+            <input name="categoryUz" type="text" required disabled={pending} value={categoryUz} onChange={event => setCategoryUz(event.target.value)} className={inputClassName} />
           </label>
 
           <label className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -304,17 +328,17 @@ export default function NewsArticleForm({
             <textarea name="excerptDe" rows={3} required disabled={pending} defaultValue={initialValues?.excerptDe ?? ""} className={inputClassName} />
           </label>
 
-          <label className="text-sm font-bold text-slate-800 dark:text-slate-100 md:col-span-2">
+          <div className="text-sm font-bold text-slate-800 dark:text-slate-100 md:col-span-2">
             <FieldLabel locale={locale}>{currentCopy.content}</FieldLabel>
-            <textarea name="contentDe" rows={10} required disabled={pending} defaultValue={initialValues?.contentDe.join("\n\n") ?? ""} className={inputClassName} />
+            {legacy ? <textarea name="contentDe" rows={10} required disabled={pending} defaultValue={initialValues?.contentDe.join("\n\n") ?? ""} className={inputClassName} /> : <NewsRichTextEditor name="contentDe" initial={initialValues?.contentDe ?? []} disabled={pending} locale={locale} label={currentCopy.content} />}
             <span className="mt-2 block text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">
-              {currentCopy.contentHint}
+              {legacy ? currentCopy.contentHint : locale === "de" ? "Formatierter Text kann eingefügt werden." : "Formatlangan matnni joylaştiriş mumkin."}
             </span>
-          </label>
+          </div>
 
           <label className="text-sm font-bold text-slate-800 dark:text-slate-100">
             <FieldLabel locale={locale}>{currentCopy.category}</FieldLabel>
-            <input name="categoryDe" type="text" required disabled={pending} defaultValue={initialValues?.categoryDe ?? ""} className={inputClassName} />
+            <input name="categoryDe" type="text" required disabled={pending} value={categoryDe} onChange={event => setCategoryDe(event.target.value)} className={inputClassName} />
           </label>
 
           <label className="text-sm font-bold text-slate-800 dark:text-slate-100">
@@ -348,7 +372,7 @@ export default function NewsArticleForm({
       <div className="flex justify-end">
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || imageBusy}
           className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/15 transition hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-950"
         >
           {pending ? currentCopy.saving : submitLabel}

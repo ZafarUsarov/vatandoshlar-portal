@@ -1,0 +1,10 @@
+.form :is(input:not([type="file"]):not([type="hidden"]), textarea, select) {
+  margin-top: 8px;
+  font-weight: 400;
+  min-width: 0;
+}
+.form :is(input:not([type="file"]):not([type="hidden"]), select) { min-height: 48px; }
+.selectWrap { position: relative; display: block; }
+.form .select { appearance: none; padding-inline-end: 44px; cursor: pointer; }
+.chevron { position: absolute; inset-inline-end: 16px; top: calc(50% + 4px); transform: translateY(-50%); width: 18px; height: 18px; pointer-events: none; }
+.form input[type="date"] { padding-inline-end: 16px; }

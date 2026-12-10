@@ -102,8 +102,8 @@ export default async function NewsPage() {
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">UZDE / {de ? "TITELTHEMA" : "ASOSIY MAVZU"}</p>
               <Link href={`/news/${lead.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-500">
                 {(lead.imageUrl || lead.slug === "vatandoshlar-de-endi-uzde") ? (
-                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-900 sm:aspect-[16/9] lg:aspect-[2/1]">
-                    <Image src={lead.slug === "vatandoshlar-de-endi-uzde" ? "/images/news/uzde-rebranding-2026.webp" : lead.imageUrl!} alt={lead.title} fill priority sizes="(min-width: 2560px) 2480px, (min-width: 1536px) calc(100vw - 80px), (min-width: 1024px) calc(100vw - 64px), calc(100vw - 48px)" className="object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-[1.015]" />
+                  <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-900">
+                    <Image src={lead.slug === "vatandoshlar-de-endi-uzde" ? "/images/news/uzde-rebranding-2026.webp" : lead.imageUrl!} alt={lead.title} fill priority sizes="(min-width: 2560px) 2480px, (min-width: 1536px) calc(100vw - 80px), (min-width: 1024px) calc(100vw - 64px), calc(100vw - 48px)" className="object-contain object-center" />
                   </div>
                 ) : (
                   <div className="flex aspect-[16/8] items-end bg-slate-100 p-8 dark:bg-slate-900"><span className="text-xs font-semibold uppercase tracking-widest text-slate-500">UZDE / EDITORIAL</span></div>

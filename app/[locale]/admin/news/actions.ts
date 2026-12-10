@@ -6,6 +6,7 @@ import { getLocale } from "next-intl/server";
 import { requireAdmin } from "@/lib/auth/admin";
 import {
   setAdminNewsArticleFeatured,
+  setAdminNewsArticleNewsroomFeatured,
   updateAdminNewsArticleStatus,
   type AdminNewsStatus,
 } from "@/lib/news/admin-news-repository";
@@ -118,4 +119,16 @@ export async function updateNewsFeaturedAction(
   );
 
   revalidateAdminNews(appLocale);
+}
+
+export async function updateNewsroomFeaturedAction(formData: FormData): Promise<void> {
+  const locale = getAppLocale(await getLocale());
+  await requireAdmin(locale);
+  const articleId = getString(formData, "articleId");
+  if (!articleId) return;
+  const featured = getString(formData, "featured") === "true";
+  await setAdminNewsArticleNewsroomFeatured(articleId, featured);
+  revalidateAdminNews(locale);
+  revalidatePath("/uz/news");
+  revalidatePath("/de/news");
 }

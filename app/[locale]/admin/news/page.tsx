@@ -10,6 +10,7 @@ import {
 
 import {
   updateNewsFeaturedAction,
+  updateNewsroomFeaturedAction,
   updateNewsStatusAction,
 } from "./actions";
 
@@ -57,6 +58,9 @@ const copy = {
     verified: "Tekshirildi",
     updated: "Yangilandi",
     featured: "Featured",
+    newsroomFeatured: "Yangiliklar — asosiy mavzu",
+    makeNewsroom: "Asosiy mavzu qilish",
+    removeNewsroom: "Asosiy mavzudan olish",
     statuses: {
       draft: "Qoralama",
       published: "E’lon qilingan",
@@ -90,6 +94,9 @@ const copy = {
     verified: "Geprüft",
     updated: "Aktualisiert",
     featured: "Featured",
+    newsroomFeatured: "Newsroom-Aufmacher",
+    makeNewsroom: "Als Aufmacher setzen",
+    removeNewsroom: "Aufmacher entfernen",
     statuses: {
       draft: "Entwurf",
       published: "Veröffentlicht",
@@ -169,6 +176,18 @@ function StatusButton({
       >
         {children}
       </button>
+    </form>
+  );
+}
+
+function NewsroomFeaturedButton({ articleId, featured, children }: {
+  articleId: string; featured: boolean; children: React.ReactNode;
+}) {
+  return (
+    <form action={updateNewsroomFeaturedAction}>
+      <input type="hidden" name="articleId" value={articleId} />
+      <input type="hidden" name="featured" value={featured ? "false" : "true"} />
+      <button type="submit" className="inline-flex min-h-10 items-center rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800">{children}</button>
     </form>
   );
 }
@@ -333,6 +352,9 @@ export default async function AdminNewsPage() {
                           }
                         </span>
 
+                        {article.newsroomFeatured && (
+                          <span className="inline-flex rounded-full border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-slate-600 dark:text-slate-200">{currentCopy.newsroomFeatured}</span>
+                        )}
                         {article.featured && (
                           <span className="inline-flex rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-300">
                             {currentCopy.featured}
@@ -392,6 +414,9 @@ export default async function AdminNewsPage() {
                                 : currentCopy.makeFeatured}
                             </FeaturedButton>
 
+                            <NewsroomFeaturedButton articleId={article.id} featured={article.newsroomFeatured}>
+                              {article.newsroomFeatured ? currentCopy.removeNewsroom : currentCopy.makeNewsroom}
+                            </NewsroomFeaturedButton>
                             <StatusButton
                               articleId={article.id}
                               targetStatus="draft"

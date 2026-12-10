@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { getNewsContentTypeLabel } from "@/lib/news/content-types";
 
 import { getDb } from "@/lib/db";
 import type {
@@ -36,53 +37,14 @@ type PublishedNewsSummaryRow = {
   updated_at: string | Date;
   featured: boolean;
   image_url: string | null;
+  author_name: string | null;
   view_count: string | number;
 };
 
 type PublishedNewsDetailRow = PublishedNewsSummaryRow;
 
-const contentTypeLabels = {
-  official_info: {
-    uz: "Rasmiy ma’lumot",
-    de: "Offizielle Information",
-  },
-  guide: {
-    uz: "Foydali qo‘llanma",
-    de: "Praktischer Ratgeber",
-  },
-  education: {
-    uz: "Ta’lim",
-    de: "Bildung",
-  },
-  work_migration: {
-    uz: "Ish va migratsiya",
-    de: "Arbeit und Migration",
-  },
-  consular: {
-    uz: "Konsullik",
-    de: "Konsularisches",
-  },
-} as const satisfies Record<
-  string,
-  Record<PublicNewsLocale, ContentType>
->;
-
-function getLocalizedContentType(
-  contentType: string,
-  locale: PublicNewsLocale,
-): ContentType {
-  if (
-    contentType in contentTypeLabels
-  ) {
-    const key =
-      contentType as keyof typeof contentTypeLabels;
-
-    return contentTypeLabels[key][locale];
-  }
-
-  return contentTypeLabels.official_info[
-    locale
-  ];
+function getLocalizedContentType(contentType: string, locale: PublicNewsLocale): ContentType {
+  return getNewsContentTypeLabel(contentType, locale);
 }
 
 function toDateTimeString(
@@ -182,6 +144,7 @@ function toPublicNewsSummary(
         : row.location_uz ??
           undefined,
     imageUrl: row.image_url,
+    authorName: row.author_name,
     featured:
       row.featured,
     viewCount:
@@ -274,6 +237,7 @@ const loadPublishedNews =
               updated_at,
               featured,
               image_url,
+              author_name,
               view_count
             FROM news_articles
             WHERE status = 'published'
@@ -344,6 +308,7 @@ const loadPublishedNewsBySlug =
               updated_at,
               featured,
               image_url,
+              author_name,
               view_count
             FROM news_articles
             WHERE
@@ -410,6 +375,7 @@ const loadRelatedPublishedNews =
               updated_at,
               featured,
               image_url,
+              author_name,
               view_count
             FROM news_articles
             WHERE
@@ -480,6 +446,7 @@ const loadFeaturedPublishedNews =
               updated_at,
               featured,
               image_url,
+              author_name,
               view_count
             FROM news_articles
             WHERE

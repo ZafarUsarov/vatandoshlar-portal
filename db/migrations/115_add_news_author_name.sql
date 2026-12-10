@@ -1,0 +1,3 @@
+BEGIN;
+ALTER TABLE news_articles ADD COLUMN IF NOT EXISTS author_name TEXT;
+COMMIT;

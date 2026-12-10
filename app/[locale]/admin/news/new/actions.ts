@@ -1,25 +1,20 @@
 "use server";
 
+import { isNewsContentType } from "@/lib/news/content-types";
+import { parseNewsContent } from "@/lib/news/sanitize-rich-text";
+
 import { getLocale } from "next-intl/server";
 
 import { redirect } from "@/i18n/navigation";
 import { requireAdmin } from "@/lib/auth/admin";
 import {
   createAdminNewsArticle,
-  type AdminNewsContentType,
 } from "@/lib/news/admin-news-repository";
 
 export type NewsCreateActionState = {
   error: string | null;
 };
 
-const contentTypes: AdminNewsContentType[] = [
-  "official_info",
-  "guide",
-  "education",
-  "work_migration",
-  "consular",
-];
 
 function getString(
   formData: FormData,
@@ -32,14 +27,7 @@ function getString(
     : "";
 }
 
-function getParagraphs(
-  value: string,
-): string[] {
-  return value
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
-}
+
 
 function normalizeSlug(
   value: string,
@@ -74,13 +62,6 @@ function isValidUrl(
   }
 }
 
-function isContentType(
-  value: string,
-): value is AdminNewsContentType {
-  return contentTypes.includes(
-    value as AdminNewsContentType,
-  );
-}
 
 function isUniqueViolation(
   error: unknown,
@@ -123,12 +104,12 @@ export async function createNewsAction(
     getString(formData, "excerptDe");
 
   const contentUz =
-    getParagraphs(
+    parseNewsContent(
       getString(formData, "contentUz"),
     );
 
   const contentDe =
-    getParagraphs(
+    parseNewsContent(
       getString(formData, "contentDe"),
     );
 
@@ -179,6 +160,11 @@ export async function createNewsAction(
   const verifiedAt =
     getString(formData, "verifiedAt");
 
+  const authorName = getString(formData, "authorName").trim();
+  if (authorName.length > 120 || /[\u0000-\u001f\u007f]/.test(authorName)) {
+    return { error: appLocale === "de" ? "Ungültiger Autorenname (max. 120 Zeichen)." : "Muallif ismi noto‘g‘ri (maks. 120 belgi)." };
+  }
+
   const requiredValues = [
     slug,
     titleUz,
@@ -212,7 +198,7 @@ export async function createNewsAction(
     };
   }
 
-  if (!isContentType(contentTypeValue)) {
+  if (!isNewsContentType(contentTypeValue)) {
     return {
       error:
         appLocale === "de"
@@ -231,6 +217,7 @@ export async function createNewsAction(
   }
 
   if (imageUrl && !(
+    /^\/api\/news\/images\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.webp$/.test(imageUrl) ||
     /^\/images\/news\/[a-zA-Z0-9/_-]+\.(?:webp|png|jpe?g|avif)$/.test(imageUrl) ||
     (() => {
       try {
@@ -275,6 +262,7 @@ export async function createNewsAction(
       sourceNameDe,
       sourceUrl,
       imageUrl: imageUrl || null,
+      authorName: authorName || null,
       sourceLanguageUz,
       sourceLanguageDe,
       locationUz:

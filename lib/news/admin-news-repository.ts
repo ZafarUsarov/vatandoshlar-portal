@@ -1,16 +1,12 @@
 import { getDb } from "@/lib/db";
+import { isNewsContentType, type NewsContentType } from "@/lib/news/content-types";
 
 export type AdminNewsStatus =
   | "draft"
   | "published"
   | "archived";
 
-export type AdminNewsContentType =
-  | "official_info"
-  | "guide"
-  | "education"
-  | "work_migration"
-  | "consular";
+export type AdminNewsContentType = NewsContentType;
 
 export type AdminNewsArticleSummary = {
   id: string;
@@ -19,6 +15,7 @@ export type AdminNewsArticleSummary = {
   titleDe: string;
   status: AdminNewsStatus;
   featured: boolean;
+  newsroomFeatured: boolean;
   verifiedAt: string;
   publishedAt: string | null;
   updatedAt: string;
@@ -42,6 +39,7 @@ export type AdminNewsArticle = {
   sourceNameDe: string;
   sourceUrl: string;
   imageUrl?: string | null;
+  authorName?: string | null;
   sourceLanguageUz: string;
   sourceLanguageDe: string;
   locationUz: string | null;
@@ -71,6 +69,7 @@ export type AdminNewsArticleInput = {
   sourceNameDe: string;
   sourceUrl: string;
   imageUrl?: string | null;
+  authorName?: string | null;
   sourceLanguageUz: string;
   sourceLanguageDe: string;
   locationUz?: string;
@@ -88,6 +87,7 @@ type AdminNewsArticleSummaryRow = {
   title_de: string;
   status: string;
   featured: boolean;
+  newsroom_featured: boolean;
   verified_at: string | Date;
   published_at: string | Date | null;
   updated_at: string | Date;
@@ -111,6 +111,7 @@ type AdminNewsArticleRow = {
   source_name_de: string;
   source_url: string;
   image_url: string | null;
+  author_name: string | null;
   source_language_uz: string;
   source_language_de: string;
   location_uz: string | null;
@@ -136,19 +137,8 @@ function normalizeStatus(
   return "draft";
 }
 
-function normalizeContentType(
-  contentType: string,
-): AdminNewsContentType {
-  if (
-    contentType === "guide" ||
-    contentType === "education" ||
-    contentType === "work_migration" ||
-    contentType === "consular"
-  ) {
-    return contentType;
-  }
-
-  return "official_info";
+function normalizeContentType(contentType: string): AdminNewsContentType {
+  return isNewsContentType(contentType) ? contentType : "official_info";
 }
 
 function toDateTimeString(
@@ -177,6 +167,7 @@ function toAdminNewsArticleSummary(
     titleDe: row.title_de,
     status: normalizeStatus(row.status),
     featured: row.featured,
+    newsroomFeatured: row.newsroom_featured,
     verifiedAt: toDateOnlyString(
       row.verified_at,
     ),
@@ -215,6 +206,7 @@ function toAdminNewsArticle(
     sourceNameDe: row.source_name_de,
     sourceUrl: row.source_url,
     imageUrl: row.image_url,
+    authorName: row.author_name,
     sourceLanguageUz:
       row.source_language_uz,
     sourceLanguageDe:
@@ -254,6 +246,7 @@ export async function getAdminNewsArticles(): Promise<
           title_de,
           status,
           featured,
+          newsroom_featured,
           verified_at,
           published_at,
           updated_at
@@ -293,6 +286,7 @@ export async function getAdminNewsArticleById(
           source_name_de,
           source_url,
           image_url,
+          author_name,
           source_language_uz,
           source_language_de,
           location_uz,
@@ -347,7 +341,8 @@ export async function createAdminNewsArticle(
         verified_at,
         status,
         featured,
-        image_url
+        image_url,
+        author_name
       )
       VALUES (
         $1,
@@ -372,7 +367,8 @@ export async function createAdminNewsArticle(
         $20,
         'draft',
         FALSE,
-        $21
+        $21,
+        $22
       )
       RETURNING id::text
     `,
@@ -398,6 +394,7 @@ export async function createAdminNewsArticle(
       input.locationDe ?? null,
       input.verifiedAt,
       input.imageUrl ?? null,
+      input.authorName ?? null,
     ],
   );
 
@@ -441,6 +438,7 @@ export async function updateAdminNewsArticle(
         location_de = $19,
         verified_at = $20,
         image_url = $22,
+        author_name = $23,
         updated_at = NOW()
       WHERE id = $21
     `,
@@ -467,6 +465,7 @@ export async function updateAdminNewsArticle(
       input.verifiedAt,
       id,
       input.imageUrl ?? null,
+      input.authorName ?? null,
     ],
   );
 
@@ -486,6 +485,12 @@ export async function updateAdminNewsArticleStatus(
           CASE
             WHEN $1 = 'published'
               THEN featured
+            ELSE FALSE
+          END,
+        newsroom_featured =
+          CASE
+            WHEN $1 = 'published'
+              THEN newsroom_featured
             ELSE FALSE
           END,
         published_at =
@@ -575,6 +580,48 @@ export async function setAdminNewsArticleFeatured(
 
     await client.query("COMMIT");
 
+    return "updated";
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+export async function setAdminNewsArticleNewsroomFeatured(
+  id: string,
+  featured: boolean,
+): Promise<"updated" | "not_found" | "not_published"> {
+  const client = await getDb().connect();
+  try {
+    await client.query("BEGIN");
+    // Serialize concurrent selections without changing the homepage featured flag.
+    await client.query("SELECT pg_advisory_xact_lock(912071, 1)");
+    const result = await client.query<{ status: string }>(
+      "SELECT status FROM news_articles WHERE id = $1 FOR UPDATE",
+      [id],
+    );
+    const target = result.rows[0];
+    if (!target) {
+      await client.query("ROLLBACK");
+      return "not_found";
+    }
+    if (featured && target.status !== "published") {
+      await client.query("ROLLBACK");
+      return "not_published";
+    }
+    if (featured) {
+      await client.query(
+        "UPDATE news_articles SET newsroom_featured = FALSE WHERE newsroom_featured = TRUE AND id <> $1",
+        [id],
+      );
+    }
+    await client.query(
+      "UPDATE news_articles SET newsroom_featured = $1, updated_at = NOW() WHERE id = $2",
+      [featured, id],
+    );
+    await client.query("COMMIT");
     return "updated";
   } catch (error) {
     await client.query("ROLLBACK");

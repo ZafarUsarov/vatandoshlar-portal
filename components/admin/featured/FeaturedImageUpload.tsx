@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-export default function FeaturedImageUpload({ locale, path, onUploaded, onBusy, disabled }: { locale: "uz" | "de"; path: string; onUploaded: (path: string) => void; onBusy: (busy: boolean) => void; disabled: boolean }) {
+export default function FeaturedImageUpload({ locale, path, onUploaded, onBusy, disabled, endpoint = "/api/admin/featured/image" }: { endpoint?: string; locale: "uz" | "de"; path: string; onUploaded: (path: string) => void; onBusy: (busy: boolean) => void; disabled: boolean }) {
   const de = locale === "de";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -27,7 +27,7 @@ export default function FeaturedImageUpload({ locale, path, onUploaded, onBusy, 
     if (!file || lock.current || disabled) return;
     lock.current = true; setBusy(true); onBusy(true); setError("");
     try {
-      const response = await fetch("/api/admin/featured/image", { method: "POST", headers: { "Content-Type": file.type }, body: file });
+      const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": file.type }, body: file });
       if (!response.ok) throw new Error("Upload failed");
       const result: { path: string } = await response.json();
       onUploaded(result.path); setFile(null); setPreview("");

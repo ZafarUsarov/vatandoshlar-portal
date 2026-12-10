@@ -174,6 +174,7 @@ export default async function AdminNewsEditPage({
               sourceUrl:
                 article.sourceUrl,
               imageUrl: article.imageUrl,
+              authorName: article.authorName,
               sourceLanguageUz:
                 article.sourceLanguageUz,
               sourceLanguageDe:

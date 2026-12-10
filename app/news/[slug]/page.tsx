@@ -1,3 +1,5 @@
+import { NEWS_RICH_PREFIX, newsRichClass } from "@/lib/news/rich-text";
+import { sanitizeNewsHtml } from "@/lib/news/sanitize-rich-text";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, BookOpen, ExternalLink, Clock3 } from "lucide-react";
@@ -207,6 +209,7 @@ export default async function NewsDetailPage({
             article.publishedAt,
         }
       : {}),
+    ...((article.authorName || isPegasus) ? { author: { "@type": "Person", name: article.authorName || "Zafar Usarov" } } : {}),
     publisher: {
       "@type":
         "Organization",
@@ -259,7 +262,7 @@ export default async function NewsDetailPage({
           <p className="mt-6 max-w-3xl text-lg leading-8 text-zinc-600 sm:text-xl dark:text-zinc-300">{article.excerpt}</p>
 
           {(article.imageUrl || article.slug === "germaniyada-tibbiyot-diplomlarini-tan-olish-2026" || article.slug === "vatandoshlar-de-endi-uzde") && (
-            <div className={`relative mt-9 aspect-[16/9] overflow-hidden rounded-sm bg-zinc-200 dark:bg-zinc-800 ${article.slug === "vatandoshlar-de-endi-uzde" ? "" : "sm:aspect-[16/7]"}`}>
+            <div className={`relative mt-9 aspect-[16/9] overflow-hidden rounded-sm bg-zinc-200 dark:bg-zinc-800`}>
               <Image
                 src={article.slug === "germaniyada-tibbiyot-diplomlarini-tan-olish-2026" ? "/images/news/medical-recognition-2026.webp" : article.slug === "vatandoshlar-de-endi-uzde" ? "/images/news/uzde-rebranding-2026.webp" : article.imageUrl!}
                 alt={isPegasus ? (appLocale === "de" ? "Pegasus Airlines Airbus A320neo am Flughafen Köln/Bonn" : "Köln/Bonn aeroportidagi Pegasus Airlines Airbus A320neo samolyoti") : article.title}
@@ -267,7 +270,7 @@ export default async function NewsDetailPage({
                 unoptimized
                 priority
                 sizes="(max-width: 1024px) 100vw, 1024px"
-                className={article.slug === "vatandoshlar-de-endi-uzde" ? "object-contain" : "object-cover"}
+                className="object-contain"
               />
             </div>
           )}
@@ -329,15 +332,15 @@ export default async function NewsDetailPage({
                 ) : (
                   <p key={`${article.slug}-${index}`} className="text-base leading-7 text-slate-700 dark:text-slate-300">{paragraph}</p>
                 ))}
-                <p className="border-t border-slate-200 pt-5 text-sm dark:border-slate-800">
+                {!article.authorName && <p className="border-t border-slate-200 pt-5 text-sm dark:border-slate-800">
                   {appLocale === "de" ? "Artikel von: " : "Maqolani tayyorladi: "}
                   <Link href="/about/founder" className="font-semibold text-blue-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-blue-400">Zafar Usarov</Link>
-                </p>
+                </p>}
                 <p className="text-sm leading-6 text-slate-600 dark:text-slate-400"><strong className="font-bold">UzDe</strong>{appLocale === "de" ? " ist eine Plattform für verlässliche Informationen und praktische Hinweise für Menschen aus Usbekistan, die in Deutschland leben oder einen Aufenthalt planen." : " — Germaniyada yashayotgan o‘zbekistonliklar hamda Germaniyaga kelishni rejalashtirayotganlar uchun ishonchli axborot va foydali ma’lumotlar platformasi."}</p>
               </div>
             ) : (
               <div className="space-y-4">
-                {article.content.map((paragraph, index) => <p key={`${article.slug}-${index}`} className="text-base leading-7 text-slate-700 dark:text-slate-300">{paragraph}</p>)}
+                {article.content.map((paragraph, index) => paragraph.startsWith(NEWS_RICH_PREFIX) ? <div key={`${article.slug}-${index}`} className={newsRichClass} dangerouslySetInnerHTML={{ __html: sanitizeNewsHtml(paragraph.slice(NEWS_RICH_PREFIX.length)) }} /> : <p key={`${article.slug}-${index}`} className="text-base leading-7 text-slate-700 dark:text-slate-300">{paragraph}</p>)}
               </div>
             )}
 
@@ -347,6 +350,13 @@ export default async function NewsDetailPage({
                 <span className="min-w-0 flex-1"><span className="block text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{appLocale === "de" ? "Hilfreicher Ratgeber" : "Foydali qo‘llanma"}</span><span className="block text-sm font-bold sm:text-base">{appLocale === "de" ? "Anerkennung reglementierter Berufe" : "Shifokorlar uchun qo‘llanma: diplomni tan oldirish"}</span></span>
                 <ArrowUpRight className="size-5 shrink-0" aria-hidden="true" />
               </Link>
+            )}
+
+            {article.authorName && (
+              <p className="mt-8 border-t border-zinc-300 pt-4 text-xs text-slate-500 dark:border-zinc-700 dark:text-slate-400">
+                {appLocale === "de" ? "Verfasst von: " : "Maqolani tayyorladi: "}
+                <span className="font-medium text-slate-700 dark:text-slate-200">{article.authorName}</span>
+              </p>
             )}
 
             {!isPegasus && (

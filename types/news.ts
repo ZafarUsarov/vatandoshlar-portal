@@ -1,14 +1,6 @@
-export type ContentType =
-  | "Rasmiy ma’lumot"
-  | "Foydali qo‘llanma"
-  | "Ta’lim"
-  | "Ish va migratsiya"
-  | "Konsullik"
-  | "Offizielle Information"
-  | "Praktischer Ratgeber"
-  | "Bildung"
-  | "Arbeit und Migration"
-  | "Konsularisches";
+import type { NewsContentTypeLabel } from "@/lib/news/content-types";
+
+export type ContentType = NewsContentTypeLabel;
 
 export type NewsItem = {
   id: number;
@@ -16,6 +8,7 @@ export type NewsItem = {
   title: string;
   excerpt: string;
   imageUrl?: string | null;
+  authorName?: string | null;
   content: string[];
   category: string;
   contentType: ContentType;
